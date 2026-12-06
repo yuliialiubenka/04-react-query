@@ -7,6 +7,7 @@ import SearchBar from '../SearchBar/SearchBar';
 import MovieGrid from '../MovieGrid/MovieGrid';
 import Loader from '../Loader/Loader';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import ArrowIcon from '../ArrowIcon/ArrowIcon';
 import MovieModal from '../MovieModal/MovieModal';
 import { fetchMovies } from '../../services/movieService';
 import type { Movie } from '../../types/movie';
@@ -58,8 +59,8 @@ export default function App() {
                     forcePage={page - 1}
                     containerClassName={css.pagination}
                     activeClassName={css.active}
-                    nextLabel="→"
-                    previousLabel="←"
+                    nextLabel={<ArrowIcon direction="right" />}
+                    previousLabel={<ArrowIcon direction="left" />}
                 />
             )}
             {isLoading && <Loader />}
